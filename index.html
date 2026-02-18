@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RS AKASH - Sehri & Iftar Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0b5ed7;--dark:#0f172a;--light:#f8fafc}
+*{box-sizing:border-box;font-family:Poppins,sans-serif}
+body{margin:0;background:#eef2f7;color:#111}
+header{background:linear-gradient(135deg,#0b5ed7,#1e3a8a);color:#fff;padding:25px;text-align:center}
+h1{margin:0;font-size:28px}
+.sub{opacity:.9;margin-top:6px}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-top:20px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.city{font-size:20px;font-weight:600}
+.time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+.box{background:#f1f5f9;padding:18px;border-radius:14px;text-align:center}
+.label{font-size:14px;color:#555}
+.time{font-size:26px;font-weight:700;margin-top:6px}
+footer{text-align:center;padding:20px;font-size:14px;color:#555}
+select,button{padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+button{background:var(--primary);color:#fff;border:none;cursor:pointer}
+button:hover{opacity:.9}
+</style>
+</head>
+<body>
+<header>
+<h1>RS AKASH</h1>
+<div class="sub">Daily Sehri & Iftar Time 2026</div>
+</header>
+
+<div class="container">
+<div class="card">
+<label>Select City:</label><br><br>
+<select id="city">
+<option value="Dhaka">Dhaka</option>
+<option value="Chittagong">Chittagong</option>
+<option value="Khulna">Khulna</option>
+<option value="Rajshahi">Rajshahi</option>
+<option value="Sylhet">Sylhet</option>
+<option value="Barisal">Barisal</option>
+<option value="Rangpur">Rangpur</option>
+<option value="Mymensingh">Mymensingh</option>
+</select>
+<button onclick="loadTimes()">Get Time</button>
+</div>
+
+<div class="card" id="result" style="display:none">
+<div class="city" id="cityName"></div>
+<div id="date"></div>
+<div class="time-grid">
+<div class="box"><div class="label">Sehri Ends</div><div class="time" id="sehri"></div></div>
+<div class="box"><div class="label">Iftar</div><div class="time" id="iftar"></div></div>
+</div>
+</div>
+</div>
+
+<footer>
+Developer: rsa.akash@yahoo.com
+</footer>
+
+<script>
+async function loadTimes(){
+const city=document.getElementById('city').value;
+const today=new Date();
+const d=today.getDate();
+const m=today.getMonth()+1;
+const y=today.getFullYear();
+const url=`https://api.aladhan.com/v1/timingsByCity/${d}-${m}-${y}?city=${city}&country=Bangladesh&method=1`;
+const res=await fetch(url);
+const data=await res.json();
+const t=data.data.timings;
+
+document.getElementById('result').style.display='block';
+document.getElementById('cityName').innerText=city+", Bangladesh";
+document.getElementById('date').innerText=data.data.date.readable;
+document.getElementById('sehri').innerText=t.Fajr;
+document.getElementById('iftar').innerText=t.Maghrib;
+}
+</script>
+</body>
+</html>
